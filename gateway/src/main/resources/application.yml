@@ -1,0 +1,58 @@
+server:
+  port: 8081
+spring:
+  application:           #服务名
+    name: gateway
+  security:            #账号密码
+    user:
+      name: user
+      password: password
+  cloud:
+    nacos:
+      server-addr: localhost:8848///////
+
+    gateway:
+      routes:
+        - id: post-service-auth
+          uri: lb://post-service
+          predicates:
+            - Path=/post/createReply,/post/createPost,/post/deletepost/*
+          filters:
+            - name: auth
+
+        - id: post-service
+          uri: lb://post-service
+          predicates:
+            - Path=/post/**
+
+        - id: user-service-auth
+          uri: lb://user-service
+          predicates:
+            - Path=/user/wode
+          filters:
+            - name: auth
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/user/**
+
+        - id: gamestore-service-auth
+          uri: lb://gamestore-service
+          predicates:
+            - Path=/gamestore/deleteGame/*,/gamestore/addGame
+          filters:
+            - name: auth
+
+        - id: gamestore-service
+          uri: lb://gamestore-service
+          predicates:
+            - Path=/gamestore/**
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+
+    #/post/createReply","/post/createPost"
+    #//                        ,"/user/wode","post/deletepost");

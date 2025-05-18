@@ -1,0 +1,11 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: localhost:8848 # nacos地址
+      config:
+        file-extension: yaml
+        namespace: 6a15ed8e-9b3b-46d2-99d8-18a6dbbdea7a  # 统一设置命名空间
+        shared-configs: # 共享配置
+          - dataId: jdbc.yaml
+          - dataId: rbmq.yaml
+          - dataId: seata.yaml

@@ -1,0 +1,1 @@
+java -jar User/target/User-1.0-SNAPSHOT.jar

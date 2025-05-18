@@ -1,0 +1,52 @@
+server:
+  port: 8084
+can:
+  database: gameforumgame
+
+spring:
+  application:
+    name: gamestore-service # 服务名称
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848 # nacos地址
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://localhost:3306/gameforum?useSSL=false
+#    username: root
+#    password: root
+
+  elasticsearch:
+    uris: http://localhost:9200
+    # application.properties
+  servlet:
+    multipart:
+      max-file-size: 10MB       # 单个文件最大 10MB
+      max-request-size: 20MB    # 整个请求最大 20MB
+#    username: elastic      # 如果启用了安全认证
+#    password: yourpassword # 如果启用了安全认证
+#----------------
+#  rabbitmq:
+#    host: localhost # 你的虚拟机IP
+#    port: 5672 # 端口
+#    virtual-host: gameforum # 虚拟主机
+#    username: gameforum # 用户名
+#    password: 123321 # 密码
+#-------------------------------
+#配置如下
+#seata:
+#  registry: # TC服务注册中心的配置，微服务根据这些信息去注册中心获取tc服务地址
+#    type: nacos # 注册中心类型 nacos
+#    nacos:
+#      server-addr: localhost:8848 # nacos地址
+#      namespace: "" # namespace，默认为空
+#      group: SEATA_GROUP # 分组，默认是DEFAULT_GROUP
+#      application: seata-server # seata服务名称
+##      username: nacos
+##      password: nacos
+#  tx-service-group: gameforum # 事务组名称
+#  service:
+#    vgroup-mapping: # 事务组与tc集群的映射关系
+#      gameforum: "default"
+
+file:
+  upload-dir: D:\Vue项目\gameforum\public\gamestore\
